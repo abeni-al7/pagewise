@@ -23,12 +23,13 @@ export function outcomeOf(m: MarkScore): { text: string; verdict: Verdict } {
 
 interface Props {
   score: PolicyScore
+  numbers: Map<string, number>
   focus: string | null
   onFocus: (id: string) => void
 }
 
 /** The selected policy's innings, incident by incident. */
-export function Incidents({ score, focus, onFocus }: Props) {
+export function Incidents({ score, numbers, focus, onFocus }: Props) {
   if (!score.marks.length) {
     return (
       <p className="empty-note">
@@ -37,10 +38,14 @@ export function Incidents({ score, focus, onFocus }: Props) {
     )
   }
   return (
+    <>
     <table className="incidents">
       <caption className="visually-hidden">How {score.policy.name} handled each incident</caption>
       <thead>
         <tr>
+          <th scope="col" className="num th-no">
+            No.
+          </th>
           <th scope="col" className="th-name">
             Incident
           </th>
@@ -63,6 +68,7 @@ export function Incidents({ score, focus, onFocus }: Props) {
           const on = focus === m.mark.id
           return (
             <tr key={m.mark.id} className={on ? 'is-on' : undefined}>
+              <td className="num rank">{numbers.get(m.mark.id)}</td>
               <th scope="row" className="name">
                 <button type="button" aria-pressed={on} onClick={() => onFocus(m.mark.id)}>
                   {m.mark.label}
@@ -82,5 +88,43 @@ export function Incidents({ score, focus, onFocus }: Props) {
         })}
       </tbody>
     </table>
+    <ol className="score-blocks" aria-label={`How ${score.policy.name} handled each incident`}>
+      {score.marks.map((m) => {
+        const o = outcomeOf(m)
+        const on = focus === m.mark.id
+        return (
+          <li key={m.mark.id} className={on ? 'is-on' : undefined}>
+            <button type="button" className="block-name" aria-pressed={on} onClick={() => onFocus(m.mark.id)}>
+              <span className="rank">{numbers.get(m.mark.id)}</span> {m.mark.label}
+            </button>
+            <dl>
+              <div>
+                <dt>Expected</dt>
+                <dd>
+                  <Expectation expect={m.mark.expect} />
+                </dd>
+              </div>
+              <div className="wide">
+                <dt>Outcome</dt>
+                <dd className={`outcome outcome-${o.verdict}`}>{o.text}</dd>
+              </div>
+              <div>
+                <dt>First alert after</dt>
+                <dd>{mins(m.delay)}</dd>
+              </div>
+              <div>
+                <dt>Budget before</dt>
+                <dd>{pct(m.budgetBefore)}</dd>
+              </div>
+              <div>
+                <dt>Reset</dt>
+                <dd>{mins(m.reset)}</dd>
+              </div>
+            </dl>
+          </li>
+        )
+      })}
+    </ol>
+    </>
   )
 }

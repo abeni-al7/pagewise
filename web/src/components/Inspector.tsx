@@ -254,6 +254,33 @@ function ruleOf(d: RuleDraft): Rule {
   return rule
 }
 
+type Field = 'value' | 'long' | 'short' | 'hold'
+
+/** The first thing wrong with one rule, named by its field, or null. */
+function problemOf(d: RuleDraft): { field: Field; message: string } | null {
+  const v = Number(d.value)
+  if (!d.value.trim() || !Number.isFinite(v) || v <= 0) return { field: 'value', message: 'Enter a number above zero to fire above.' }
+  if (d.unit === 'burn' && v > 1000) return { field: 'value', message: 'A burn factor is at most 1000.' }
+  if (d.unit === 'ratio' && v > 100) return { field: 'value', message: 'An error ratio is at most 100%.' }
+  const dur = (field: Field, text: string, optional: boolean): number | { field: Field; message: string } => {
+    if (optional && !text.trim()) return 0
+    try {
+      return parseDuration(text)
+    } catch {
+      return { field, message: `"${text}" is not a duration like 5m, 1h or 3d.` }
+    }
+  }
+  const long = dur('long', d.long, false)
+  if (typeof long !== 'number') return long
+  if (long < 1) return { field: 'long', message: 'The long window must be at least 1m.' }
+  const short = dur('short', d.short, true)
+  if (typeof short !== 'number') return short
+  if (short >= long) return { field: 'short', message: 'The short window must be shorter than the long one.' }
+  const hold = dur('hold', d.hold, true)
+  if (typeof hold !== 'number') return hold
+  return null
+}
+
 interface PolicyProps {
   policy: Policy
   editable: boolean
@@ -279,6 +306,10 @@ export function PolicyPanel({ policy, editable, canCopy, onChange, onCopy, onDel
   function apply(nextDrafts: RuleDraft[], nextName = name) {
     setDrafts(nextDrafts)
     setName(nextName)
+    if (nextDrafts.some((d) => problemOf(d))) {
+      setError(null)
+      return
+    }
     try {
       const next: Policy = { ...policy, name: nextName.trim().slice(0, 60) || 'Custom', rules: nextDrafts.map(ruleOf) }
       checkPolicy(next)
@@ -301,7 +332,10 @@ export function PolicyPanel({ policy, editable, canCopy, onChange, onCopy, onDel
       )}
       {editable ? (
         <ol className="rule-list">
-          {drafts.map((d, i) => (
+          {drafts.map((d, i) => {
+            const problem = problemOf(d)
+            const bad = (f: Field) => (problem?.field === f ? { 'aria-invalid': true, 'aria-describedby': `rule-${i}-error` } : {})
+            return (
             <li key={i} className="rule-edit">
               <div className="rule-top">
                 <select aria-label={`Rule ${i + 1} alert`} value={d.severity} onChange={(e) => set(i, { severity: e.target.value as Rule['severity'] })}>
@@ -309,7 +343,7 @@ export function PolicyPanel({ policy, editable, canCopy, onChange, onCopy, onDel
                   <option value="ticket">Ticket</option>
                 </select>
                 <span className="rule-word">above</span>
-                <input aria-label={`Rule ${i + 1} threshold`} className="rule-value" inputMode="decimal" value={d.value} onChange={(e) => set(i, { value: e.target.value })} />
+                <input aria-label={`Rule ${i + 1} threshold`} className="rule-value" inputMode="decimal" value={d.value} onChange={(e) => set(i, { value: e.target.value })} {...bad('value')} />
                 <select aria-label={`Rule ${i + 1} unit`} value={d.unit} onChange={(e) => set(i, { unit: e.target.value as RuleDraft['unit'] })}>
                   <option value="burn">x burn</option>
                   <option value="ratio">% errors</option>
@@ -321,19 +355,25 @@ export function PolicyPanel({ policy, editable, canCopy, onChange, onCopy, onDel
               <div className="rule-windows">
                 <label>
                   <span>Long</span>
-                  <input aria-label={`Rule ${i + 1} long window`} value={d.long} onChange={(e) => set(i, { long: e.target.value })} />
+                  <input aria-label={`Rule ${i + 1} long window`} value={d.long} onChange={(e) => set(i, { long: e.target.value })} {...bad('long')} />
                 </label>
                 <label>
                   <span>Short</span>
-                  <input aria-label={`Rule ${i + 1} short window`} placeholder="none" value={d.short} onChange={(e) => set(i, { short: e.target.value })} />
+                  <input aria-label={`Rule ${i + 1} short window`} placeholder="none" value={d.short} onChange={(e) => set(i, { short: e.target.value })} {...bad('short')} />
                 </label>
                 <label>
                   <span>For</span>
-                  <input aria-label={`Rule ${i + 1} hold`} placeholder="0m" value={d.hold} onChange={(e) => set(i, { hold: e.target.value })} />
+                  <input aria-label={`Rule ${i + 1} hold`} placeholder="0m" value={d.hold} onChange={(e) => set(i, { hold: e.target.value })} {...bad('hold')} />
                 </label>
               </div>
+              {problem && (
+                <p className="rule-error" id={`rule-${i}-error`} role="alert">
+                  {problem.message}
+                </p>
+              )}
             </li>
-          ))}
+            )
+          })}
         </ol>
       ) : (
         <table className="mini rules">

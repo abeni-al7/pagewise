@@ -8,7 +8,12 @@ interface Props {
   width: number
   view: View
   policy: Policy | null
-  run: Run | null
+  runs: Run[]
+  selectedId: string
+  /** Incident numbers, shared with the incident table. */
+  numbers: Map<string, number>
+  /** A span being turned into an incident, shaded until it is added. */
+  pending: { start: number; end: number } | null
   marks: Mark[]
   focus: string | null
   onSpan: (a: number, b: number) => void
@@ -17,6 +22,9 @@ interface Props {
 
 /** The label column shared with the lanes; matches --gutter in app.css. */
 export const gutterFor = (width: number) => (width < 640 ? 92 : 176)
+/** The right margin that holds threshold labels, clear of the bars. */
+const marginFor = (width: number) => (width < 640 ? 46 : 84)
+export const plotWidth = (width: number) => Math.max(120, width - gutterFor(width) - marginFor(width))
 const LABELS = 40
 const WORM = 196
 const GAP = 24
@@ -28,10 +36,10 @@ const HEIGHT = TOP_MAN + MAN + AXIS
 
 const BURN_MIN = 0.1
 
-export function Chart({ result, width, view, policy, run, marks, focus, onSpan, onPickMark }: Props) {
+export function Chart({ result, width, view, policy, runs, selectedId, numbers, pending, marks, focus, onSpan, onPickMark }: Props) {
   const h = result.history
   const G = gutterFor(width)
-  const W = Math.max(120, width - G - 8)
+  const W = plotWidth(width)
   const x = (i: number) => G + xOf(view, W, i)
   const [hover, setHover] = useState<number | null>(null)
   const [drag, setDrag] = useState<{ from: number; to: number } | null>(null)
@@ -105,14 +113,32 @@ export function Chart({ result, width, view, policy, run, marks, focus, onSpan, 
       .map(({ m, a, b }) => {
         const x0 = x(Math.max(a, view.a))
         const x1 = Math.max(x0 + 3, x(Math.min(b, view.b)))
-        const label = m.label.length > 26 ? `${m.label.slice(0, 25)}…` : m.label
-        const w = label.length * 6.4 + 18
-        let row = rows.findIndex((end) => end < x0)
-        if (row === -1 && rows.length < 2) row = rows.length
-        if (row !== -1) rows[row] = Math.min(x0 + w, G + W + 200)
-        return { m, x0, x1, label, row }
+        const n = numbers.get(m.id) ?? 0
+        const full = m.label.length > 26 ? `${m.label.slice(0, 25)}…` : m.label
+        // Every band keeps its number; the name joins it where a row has room.
+        const fits = () => {
+          for (let r = 0; r < 2; r++) if ((rows[r] ?? -Infinity) < x0) return r
+          return -1
+        }
+        let label = full
+        let row = fits()
+        if (row === -1) {
+          label = ''
+          row = (rows[0] ?? 0) <= (rows[1] ?? 0) ? 0 : 1
+        }
+        const w = 22 + (label ? label.length * 6.4 + 6 : 0)
+        rows[row] = Math.max(rows[row] ?? -Infinity, x0 + w)
+        return { m, n, x0, x1, label, row }
       })
-  }, [marks, view, W, G, h])
+      .map((band, i, all) => {
+        // A name stops short of the next number in its row.
+        const next = all.slice(i + 1).find((o) => o.row === band.row)
+        if (!next || !band.label) return band
+        const room = Math.floor((next.x0 - band.x0 - 30) / 6.4)
+        if (room >= band.label.length) return band
+        return { ...band, label: room >= 5 ? `${band.m.label.slice(0, room - 1)}…` : '' }
+      })
+  }, [marks, view, W, G, h, numbers])
 
   const tickList = ticks(h, view, W)
 
@@ -148,7 +174,6 @@ export function Chart({ result, width, view, policy, run, marks, focus, onSpan, 
     if (hit) onPickMark(hit.m.id)
   }
 
-  const episodes = run?.episodes.filter((ep) => ep.end > view.a && ep.start < view.b) ?? []
   const hoverBurn = hover === null ? null : man.bars.find((b) => hover >= b.i && hover < b.i + man.bucket)?.burn ?? 0
 
   return (
@@ -198,15 +223,28 @@ export function Chart({ result, width, view, policy, run, marks, focus, onSpan, 
             />
           ))}
         </g>
-        {bands.map(({ m, x0, label, row }) =>
-          row === -1 ? null : (
-            <g key={m.id} className={`band-label band-label-${m.expect}${focus === m.id ? ' is-focus' : ''}`} transform={`translate(${x0},${4 + row * 18})`}>
-              <rect className="band-key" x={0} y={3} width={8} height={8} />
-              <text x={12} y={11}>
+        {bands.map(({ m, n, x0, label, row }) => (
+          <g key={m.id} className={`band-label band-label-${m.expect}${focus === m.id ? ' is-focus' : ''}`} transform={`translate(${x0},${3 + row * 18})`}>
+            <title>{`${n}. ${m.label}`}</title>
+            <rect className="band-num" x={0} y={0} width={18} height={15} />
+            <text className="band-num-text" x={9} y={11.5} textAnchor="middle">
+              {n}
+            </text>
+            {label && (
+              <text className="band-name" x={23} y={11.5}>
                 {label}
               </text>
-            </g>
-          ),
+            )}
+          </g>
+        ))}
+        {pending && (
+          <rect
+            x={x(Math.max(view.a, indexAt(h, pending.start)))}
+            y={TOP_WORM}
+            width={Math.max(3, x(Math.min(view.b, indexAt(h, pending.end))) - x(Math.max(view.a, indexAt(h, pending.start))))}
+            height={TOP_MAN + MAN - TOP_WORM}
+            className="pending"
+          />
         )}
 
         {/* Worm grid */}
@@ -244,36 +282,62 @@ export function Chart({ result, width, view, policy, run, marks, focus, onSpan, 
             const top = man.y(b.burn)
             return b.burn > BURN_MIN ? <rect key={b.i} x={x0} y={top} width={bw} height={TOP_MAN + MAN - top} className="bar" /> : null
           })}
-          {guides
-            .sort((p, q) => q.burn - p.burn)
-            .map((g, k) => (
-              <g key={g.burn} className={`guide guide-${g.severity}`}>
-                <line x1={G} x2={G + W} y1={man.y(g.burn)} y2={man.y(g.burn)} />
-                {/* Labels step left so close thresholds never overprint. */}
-                <text x={G + W - 4 - k * 84} y={man.y(g.burn) - 4} textAnchor="end">
-                  {burnText(g.burn)} {g.severity}
-                </text>
-              </g>
-            ))}
+          {guides.map((g) => (
+            <line key={g.burn} x1={G} x2={G + W} y1={man.y(g.burn)} y2={man.y(g.burn)} className={`guide-line guide-${g.severity}`} />
+          ))}
         </g>
 
-        {/* Wickets: where the selected policy alerted */}
+        {/* Threshold labels in the right margin, nudged apart when close. */}
+        {guides
+          .sort((p, q) => q.burn - p.burn)
+          .reduce<{ g: (typeof guides)[number]; y: number }[]>((acc, g) => {
+            const prev = acc.at(-1)
+            acc.push({ g, y: Math.max(man.y(g.burn) + 4, prev ? prev.y + 12 : -Infinity) })
+            return acc
+          }, [])
+          .map(({ g, y }) => (
+            <text key={g.burn} x={G + W + 6} y={y} className={`guide-label guide-${g.severity}`}>
+              {burnText(g.burn)}
+              {width >= 640 ? ` ${g.severity}` : ''}
+            </text>
+          ))}
+
+        {/* Wickets: every visible policy's alerts on the curve, the selected one last and in full ink */}
         <g clipPath="url(#plot-clip)">
-          {episodes.map((ep) => {
-            const i = Math.max(ep.start, view.a)
-            const cx = x(i)
-            const cy = worm.y(result.spent[i]!)
-            return ep.severity === 'page' ? (
-              <g key={`${ep.severity}-${ep.start}`} className="wicket">
-                <line x1={cx} x2={cx} y1={cy} y2={TOP_WORM + WORM} />
-                <circle cx={cx} cy={cy} r={5} />
-              </g>
-            ) : (
-              <circle key={`${ep.severity}-${ep.start}`} cx={cx} cy={cy} r={4.5} className="ticket-mark" />
-            )
+          {[...runs.filter((r) => r.policy.id !== selectedId), ...runs.filter((r) => r.policy.id === selectedId)].map((r) => {
+            const on = r.policy.id === selectedId
+            return r.episodes
+              .filter((ep) => ep.end > view.a && ep.start < view.b)
+              .map((ep) => {
+                const i = Math.max(ep.start, view.a)
+                const cx = x(i)
+                const cy = worm.y(result.spent[i]!)
+                const key = `${r.policy.id}-${ep.severity}-${ep.start}`
+                if (!on) return <circle key={key} cx={cx} cy={cy} r={3.5} className={ep.severity === 'page' ? 'wicket-other' : 'ticket-other'} />
+                return ep.severity === 'page' ? (
+                  <g key={key} className="wicket">
+                    <line x1={cx} x2={cx} y1={cy} y2={TOP_WORM + WORM} />
+                    <circle cx={cx} cy={cy} r={5} />
+                  </g>
+                ) : (
+                  <circle key={key} cx={cx} cy={cy} r={4.5} className="ticket-mark" />
+                )
+              })
           })}
         </g>
 
+        {/* Every day ruled faintly, as a scorebook rules each over */}
+        {(() => {
+          const lines = []
+          const perDay = (1440 / (view.b - view.a)) * W
+          if (perDay >= 6) {
+            const startMinute = Math.round(h.start / 60000)
+            for (let i = Math.ceil((startMinute + view.a) / 1440) * 1440 - startMinute; i < view.b; i += 1440) {
+              lines.push(<line key={`d${i}`} x1={x(i)} x2={x(i)} y1={TOP_WORM} y2={TOP_MAN + MAN} className="day-rule" />)
+            }
+          }
+          return lines
+        })()}
         {/* Time axis */}
         {tickList.map((t) => (
           <g key={t.i}>

@@ -1,6 +1,6 @@
 import { indexAt, type History, type Mark, type PolicyScore } from '@pagewise/core'
 import { xOf, type View } from '../lib/axis.ts'
-import { gutterFor } from './Chart.tsx'
+import { gutterFor, plotWidth } from './Chart.tsx'
 
 interface Props {
   scores: PolicyScore[]
@@ -17,7 +17,7 @@ const ROW = 30
 
 /** One strip per policy, on the chart's time axis: when it paged, when it ticketed. */
 export function Lanes({ scores, width, view, selected, marks, focus, history, onSelect }: Props) {
-  const W = Math.max(120, width - gutterFor(width) - 8)
+  const W = plotWidth(width)
   const x = (i: number) => xOf(view, W, i)
   const focusMark = marks.find((m) => m.id === focus)
   const fa = focusMark ? Math.max(view.a, indexAt(history, focusMark.start)) : 0

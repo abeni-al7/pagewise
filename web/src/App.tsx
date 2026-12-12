@@ -29,7 +29,7 @@ import { ExplainPanel } from './components/ExplainPanel.tsx'
 import { Logo } from './components/Marks.tsx'
 
 type PanelState =
-  | { kind: 'policy' }
+  | { kind: 'policy'; open?: boolean }
   | { kind: 'incident'; id: string }
   | { kind: 'new'; start: number; end: number }
   | { kind: 'export' }
@@ -81,12 +81,21 @@ export function App() {
   const [dragging, setDragging] = useState(false)
   const fileInput = useRef<HTMLInputElement>(null)
   const [workRef, workWidth] = useWidth<HTMLDivElement>()
+  const [narrow, setNarrow] = useState(() => matchMedia('(max-width: 860px)').matches)
+  useEffect(() => {
+    const mq = matchMedia('(max-width: 860px)')
+    const on = () => setNarrow(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
 
   const shown = useMemo(() => policies.filter((p) => !hidden.has(p.id)), [policies, hidden])
   const result = useMemo(() => backtest(history, shown, marks, slo, periodDays), [history, shown, marks, slo, periodDays])
   const scores = useMemo(() => ranked(result.scores), [result])
   const current = result.scores.find((s) => s.policy.id === selected) ?? scores[0]!
   const n = history.total.length
+  // Incidents are numbered in time order, on the chart and in the tables alike.
+  const numbers = useMemo(() => new Map([...marks].sort((a, b) => a.start - b.start).map((m, i) => [m.id, i + 1])), [marks])
   const zoomed = view.a > 0 || view.b < n
 
   const open = useCallback(
@@ -125,11 +134,11 @@ export function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && panel.kind !== 'policy') setPanel({ kind: 'policy' })
+      if (e.key === 'Escape' && (panel.kind !== 'policy' || panel.open)) setPanel({ kind: 'policy' })
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [panel.kind])
+  }, [panel])
 
   async function readFile(file: File) {
     setLoadError(null)
@@ -172,7 +181,7 @@ export function App() {
 
   function selectPolicy(id: string) {
     setSelected(id)
-    setPanel({ kind: 'policy' })
+    setPanel({ kind: 'policy', open: true })
   }
 
   function toggle(id: string) {
@@ -190,7 +199,7 @@ export function App() {
     const copy = { ...customFrom(base), id: `custom-${k}`, name: k === 1 ? `${base.name}, tuned` : `${base.name}, tuned ${k}` }
     setPolicies([...policies, copy])
     setSelected(copy.id)
-    setPanel({ kind: 'policy' })
+    setPanel({ kind: 'policy', open: true })
   }
 
   const range = `${stamp(history.start)} to ${stamp(history.start + n * MINUTE)}`
@@ -256,6 +265,8 @@ export function App() {
           )}
         </section>
 
+        <details className="rail-more" open={!narrow} key={narrow ? 'narrow' : 'wide'}>
+          <summary>Objective and policies</summary>
         <section className="rail-section" aria-labelledby="rail-slo">
           <h2 id="rail-slo">Objective</h2>
           <div className="rail-fields">
@@ -305,13 +316,10 @@ export function App() {
             <Sparkles size={16} aria-hidden="true" /> Explain with Gemini
           </button>
         </div>
+        </details>
       </aside>
 
       <main className="work" ref={workRef}>
-        <div className="mobile-brand">
-          <Logo />
-          <p className="brand-name">Pagewise</p>
-        </div>
         <header className="work-head">
           <div className="title-row">
             <h1>{history.name.replace(/ \(synthetic\)$/, '')}</h1>
@@ -355,7 +363,10 @@ export function App() {
           width={workWidth}
           view={view}
           policy={current.policy}
-          run={current.run}
+          runs={scores.map((sc) => sc.run)}
+          selectedId={current.policy.id}
+          numbers={numbers}
+          pending={panel.kind === 'new' ? { start: panel.start, end: panel.end } : null}
           marks={marks}
           focus={focus}
           onSpan={(a, b) => setPanel({ kind: 'new', start: history.start + a * MINUTE, end: history.start + b * MINUTE })}
@@ -389,12 +400,12 @@ export function App() {
             </button>
           </div>
           <div className="table-scroll">
-            <Incidents score={current} focus={focus} onFocus={(id) => focusMark(id, true)} />
+            <Incidents score={current} numbers={numbers} focus={focus} onFocus={(id) => focusMark(id, true)} />
           </div>
         </section>
       </main>
 
-      <aside className="inspector" aria-label="Details">
+      <aside className={`inspector${panel.kind !== 'policy' || panel.open ? ' is-open' : ''}`} aria-label="Details">
         {panel.kind === 'policy' && (
           <PolicyPanel
             key={selectedPolicy.id}

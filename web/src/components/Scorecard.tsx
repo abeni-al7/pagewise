@@ -12,12 +12,26 @@ interface Column {
   value: (s: PolicyScore) => number
 }
 
+/** Each figure as the scorecard prints it, shared by the table and the phone layout. */
+function cells(s: PolicyScore): Record<Exclude<Key, 'rank'>, { text: string; tone?: 'red' }> {
+  return {
+    caught: { text: `${s.caught} of ${s.shouldPage}`, tone: s.missed ? 'red' : undefined },
+    noisy: { text: String(s.noisy.length), tone: s.noisy.length ? 'red' : undefined },
+    loud: { text: String(s.loud) },
+    delay: { text: mins(s.medianDelay) },
+    budget: { text: s.shouldPage ? pct(s.worstBudget) : '–' },
+    reset: { text: mins(s.medianReset) },
+    pages: { text: String(s.pages) },
+    tickets: { text: String(s.tickets) },
+  }
+}
+
 const COLUMNS: Column[] = [
   { key: 'caught', label: 'Caught', title: 'Incidents that should page and did', value: (s) => s.missed },
   { key: 'noisy', label: 'Noisy pages', title: 'Pages outside any incident, or during one marked quiet', value: (s) => s.noisy.length },
   { key: 'loud', label: 'Paged a ticket', title: 'Pages for incidents marked ticket', value: (s) => s.loud },
   { key: 'delay', label: 'Time to page', title: 'Median minutes from the start of an incident to the page', value: (s) => s.medianDelay ?? Infinity },
-  { key: 'budget', label: 'Budget before page', title: 'Most of the budget any page incident spent before its page, or before it ended if missed', value: (s) => s.worstBudget },
+  { key: 'budget', label: 'Budget at page', title: 'Most of the budget any page incident spent before its page, or before it ended if missed', value: (s) => s.worstBudget },
   { key: 'reset', label: 'Reset', title: 'Median minutes the page kept firing after an incident ended', value: (s) => s.medianReset ?? Infinity },
   { key: 'pages', label: 'Pages', title: 'Separate pages over the whole history', value: (s) => s.pages },
   { key: 'tickets', label: 'Tickets', title: 'Separate tickets over the whole history', value: (s) => s.tickets },
@@ -50,52 +64,75 @@ export function Scorecard({ scores, selected, onSelect }: Props) {
   }
 
   return (
-    <table className="scorecard">
-      <caption className="visually-hidden">Scorecard: how each policy handled the marked incidents</caption>
-      <colgroup>
-        <col className="c-rank" />
-        <col className="c-name" />
-        {COLUMNS.map((c) => (
-          <col key={c.key} className="c-num" />
-        ))}
-      </colgroup>
-      <thead>
-        <tr>
-          {header('rank', 'Rank', 'Fewest missed incidents first, then fewest noisy pages, then least budget spent before paging')}
-          <th scope="col" className="th-name">
-            Policy
-          </th>
-          {COLUMNS.map((c) => header(c.key, c.label, c.title))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((s) => {
+    <>
+      <table className="scorecard">
+        <caption className="visually-hidden">Scorecard: how each policy handled the marked incidents</caption>
+        <colgroup>
+          <col className="c-rank" />
+          <col />
+          {COLUMNS.map((c) => (
+            <col key={c.key} className="c-num" />
+          ))}
+        </colgroup>
+        <thead>
+          <tr>
+            {header('rank', 'Rank', 'Fewest missed incidents first, then fewest noisy pages, then least budget spent before paging')}
+            <th scope="col" className="th-name">
+              Policy
+            </th>
+            {COLUMNS.map((c) => header(c.key, c.label, c.title))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((s) => {
+            const on = s.policy.id === selected
+            const c = cells(s)
+            return (
+              <tr key={s.policy.id} className={on ? 'is-on' : undefined} onClick={() => onSelect(s.policy.id)}>
+                <td className="num rank">{rank.get(s.policy.id)}</td>
+                <th scope="row" className="name" title={s.policy.name}>
+                  <button type="button" aria-pressed={on} onClick={() => onSelect(s.policy.id)}>
+                    {s.policy.name}
+                  </button>
+                </th>
+                {COLUMNS.map((col) => {
+                  const cell = c[col.key as Exclude<Key, 'rank'>]
+                  return (
+                    <td key={col.key} className={`num${cell.tone === 'red' ? ' ink-red' : ''}`}>
+                      {cell.text}
+                    </td>
+                  )
+                })}
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+      {/* Phones: each policy as a ruled block of the same figures, nothing hidden. */}
+      <ol className="score-blocks" aria-label="Scorecard">
+        {scores.map((s, i) => {
           const on = s.policy.id === selected
+          const c = cells(s)
           return (
-            <tr key={s.policy.id} className={on ? 'is-on' : undefined} onClick={() => onSelect(s.policy.id)}>
-              <td className="num rank">{rank.get(s.policy.id)}</td>
-              <th scope="row" className="name">
-                <button type="button" aria-pressed={on} onClick={() => onSelect(s.policy.id)}>
-                  {s.policy.name}
-                </button>
-              </th>
-              <td className="num">
-                <span className={s.missed ? 'ink-red' : undefined}>
-                  {s.caught} of {s.shouldPage}
-                </span>
-                {s.missed > 0 && <span className="cell-note ink-red">, {s.missed} missed</span>}
-              </td>
-              <td className={`num${s.noisy.length ? ' ink-red' : ''}`}>{s.noisy.length}</td>
-              <td className="num">{s.loud}</td>
-              <td className="num">{mins(s.medianDelay)}</td>
-              <td className="num">{s.shouldPage ? pct(s.worstBudget) : '–'}</td>
-              <td className="num">{mins(s.medianReset)}</td>
-              <td className="num">{s.pages}</td>
-              <td className="num">{s.tickets}</td>
-            </tr>
+            <li key={s.policy.id} className={on ? 'is-on' : undefined}>
+              <button type="button" className="block-name" aria-pressed={on} onClick={() => onSelect(s.policy.id)}>
+                <span className="rank">{i + 1}</span> {s.policy.name}
+              </button>
+              <dl>
+                {COLUMNS.map((col) => {
+                  const cell = c[col.key as Exclude<Key, 'rank'>]
+                  return (
+                    <div key={col.key}>
+                      <dt>{col.label}</dt>
+                      <dd className={cell.tone === 'red' ? 'ink-red' : undefined}>{cell.text}</dd>
+                    </div>
+                  )
+                })}
+              </dl>
+            </li>
           )
         })}
-      </tbody>
-    </table>
+      </ol>
+    </>
   )
 }
