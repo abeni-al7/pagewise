@@ -37,6 +37,8 @@ await page.getByRole('button', { name: /^Show all/ }).click()
 await pause(1200)
 
 // Tune a copy of the workbook policy.
+await page.locator('.lane-name', { hasText: 'Workbook multiwindow' }).first().click()
+await pause(900)
 await page.getByRole('button', { name: 'Tune a copy' }).click()
 await pause(900)
 const threshold = page.getByLabel('Rule 1 threshold')
