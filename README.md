@@ -48,7 +48,7 @@ A ratio weighs every minute the same. For traffic-weighted budgets, save the err
 ## CLI
 
 ```sh
-cd projects/pagewise && npm install
+npm install
 node core/src/cli.ts backtest --scenario checkout
 node core/src/cli.ts backtest history.csv --slo 99.9 --marks incidents.json --policy workbook --fail-on missed
 node core/src/cli.ts rules --service checkout --policy workbook --slo 99.9 > slo-rules.yaml
@@ -59,7 +59,6 @@ node core/src/cli.ts rules --service checkout --policy workbook --slo 99.9 > slo
 ## Running locally
 
 ```sh
-cd projects/pagewise
 npm install
 npm test                            # core and web
 (cd server && go test ./... && go run ./cmd/pagewise-api)   # share server on :8794, in memory
