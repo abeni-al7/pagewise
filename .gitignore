@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+server/pagewise-server
+.impeccable/hook.cache.json
+.impeccable/config.local.json
