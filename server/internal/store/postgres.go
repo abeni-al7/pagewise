@@ -49,7 +49,8 @@ func (p *Postgres) Close() { p.pool.Close() }
 func (p *Postgres) Put(ctx context.Context, s Scenario) error {
 	_, err := p.pool.Exec(ctx,
 		`insert into pw_scenarios (id, doc, delete_hash, created_at, expires_at) values ($1, $2, $3, $4, $5)`,
-		s.ID, s.Doc, s.DeleteHash, s.CreatedAt, s.ExpiresAt)
+		// As text: pgx sends []byte as bytea, which Postgres refuses for jsonb.
+		s.ID, string(s.Doc), s.DeleteHash, s.CreatedAt, s.ExpiresAt)
 	return err
 }
 
