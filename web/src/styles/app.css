@@ -339,10 +339,6 @@ h1 {
   color: var(--print);
 }
 
-.tag-shared {
-  border-color: var(--blue);
-  color: var(--blue);
-}
 
 .work-meta {
   display: flex;
@@ -965,10 +961,6 @@ table {
   font-weight: 760;
 }
 
-.cell-note {
-  font-size: var(--text--1);
-  font-weight: 600;
-}
 
 .ink-red {
   color: var(--red);

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "title": "Design System: Pagewise",
+  "extensions": {
+    "colorMeta": {
+      "form": { "role": "neutral", "displayName": "Form White", "canonical": "#ffffff", "tonalRamp": ["#1d4a37", "#2f6e53", "#6f9a80", "#a9c8b4", "#d5e4da", "#e6efe9", "#f5f9f6", "#ffffff"] },
+      "form-2": { "role": "neutral", "displayName": "Printed Tint", "canonical": "#f5f9f6", "tonalRamp": ["#1d4a37", "#2f6e53", "#6f9a80", "#a9c8b4", "#d5e4da", "#e6efe9", "#f5f9f6", "#ffffff"] },
+      "rule": { "role": "neutral", "displayName": "Rule Green", "canonical": "#d5e4da", "tonalRamp": ["#123024", "#23573f", "#3b7a5f", "#6f9a80", "#a9c8b4", "#d5e4da", "#e6efe9", "#f5f9f6"] },
+      "rule-2": { "role": "neutral", "displayName": "Heavy Rule Green", "canonical": "#a9c8b4", "tonalRamp": ["#123024", "#23573f", "#3b7a5f", "#6f9a80", "#a9c8b4", "#d5e4da", "#e6efe9", "#f5f9f6"] },
+      "rule-3": { "role": "neutral", "displayName": "Baseline Green", "canonical": "#6f9a80", "tonalRamp": ["#123024", "#23573f", "#3b7a5f", "#6f9a80", "#a9c8b4", "#d5e4da", "#e6efe9", "#f5f9f6"] },
+      "cover": { "role": "primary", "displayName": "Scorebook Cover Green", "canonical": "#1d4a37", "tonalRamp": ["#10291f", "#1d4a37", "#255c45", "#2f6e53", "#3b7a5f", "#6f9a80", "#b9d2c3", "#eef5f0"] },
+      "cover-2": { "role": "primary", "displayName": "Cover Field Green", "canonical": "#255c45", "tonalRamp": ["#10291f", "#1d4a37", "#255c45", "#2f6e53", "#3b7a5f", "#6f9a80", "#b9d2c3", "#eef5f0"] },
+      "cover-3": { "role": "primary", "displayName": "Cover Raised Green", "canonical": "#2f6e53", "tonalRamp": ["#10291f", "#1d4a37", "#255c45", "#2f6e53", "#3b7a5f", "#6f9a80", "#b9d2c3", "#eef5f0"] },
+      "cover-ink": { "role": "primary", "displayName": "Cover Ink", "canonical": "#eef5f0", "tonalRamp": ["#10291f", "#1d4a37", "#255c45", "#2f6e53", "#3b7a5f", "#6f9a80", "#b9d2c3", "#eef5f0"] },
+      "cover-ink-2": { "role": "primary", "displayName": "Cover Ink Secondary", "canonical": "#b9d2c3", "tonalRamp": ["#10291f", "#1d4a37", "#255c45", "#2f6e53", "#3b7a5f", "#6f9a80", "#b9d2c3", "#eef5f0"] },
+      "cover-line": { "role": "primary", "displayName": "Cover Line", "canonical": "#3b7a5f", "tonalRamp": ["#10291f", "#1d4a37", "#255c45", "#2f6e53", "#3b7a5f", "#6f9a80", "#b9d2c3", "#eef5f0"] },
+      "print": { "role": "primary", "displayName": "Printed Green", "canonical": "#23573f", "tonalRamp": ["#123024", "#23573f", "#2f6e53", "#4b8466", "#6f9a80", "#a9c8b4", "#d5e4da", "#f5f9f6"] },
+      "ink": { "role": "neutral", "displayName": "Graphite", "canonical": "#1f2427", "tonalRamp": ["#121517", "#1f2427", "#343b3f", "#4b5459", "#69737a", "#9aa2a7", "#ced3d6", "#eceeec"] },
+      "ink-2": { "role": "neutral", "displayName": "Graphite Secondary", "canonical": "#4b5459", "tonalRamp": ["#121517", "#1f2427", "#343b3f", "#4b5459", "#69737a", "#9aa2a7", "#ced3d6", "#eceeec"] },
+      "ink-3": { "role": "neutral", "displayName": "Graphite Faint", "canonical": "#69737a", "tonalRamp": ["#121517", "#1f2427", "#343b3f", "#4b5459", "#69737a", "#9aa2a7", "#ced3d6", "#eceeec"] },
+      "red": { "role": "secondary", "displayName": "Scorer's Red", "canonical": "#c0122c", "tonalRamp": ["#5e0915", "#8f0d21", "#c0122c", "#d9475a", "#e98a96", "#f4c9d0", "#fbe8eb", "#fff6f7"] },
+      "red-wash": { "role": "secondary", "displayName": "Red Wash", "canonical": "#fbe8eb", "tonalRamp": ["#5e0915", "#8f0d21", "#c0122c", "#d9475a", "#e98a96", "#f4c9d0", "#fbe8eb", "#fff6f7"] },
+      "red-wash-2": { "role": "secondary", "displayName": "Receded Red", "canonical": "#f4c9d0", "tonalRamp": ["#5e0915", "#8f0d21", "#c0122c", "#d9475a", "#e98a96", "#f4c9d0", "#fbe8eb", "#fff6f7"] },
+      "red-on-cover": { "role": "secondary", "displayName": "Bail Red on Cover", "canonical": "#ff8f86", "tonalRamp": ["#6b1510", "#9e2219", "#d13a2f", "#f05f53", "#ff8f86", "#ffb5ae", "#ffd8d4", "#fff1ef"] },
+      "blue": { "role": "tertiary", "displayName": "Scorer's Blue", "canonical": "#1e4fae", "tonalRamp": ["#0f2756", "#173c84", "#1e4fae", "#4a72c2", "#7d9bd6", "#b9c9ea", "#e7eefa", "#f5f8fd"] },
+      "blue-wash": { "role": "tertiary", "displayName": "Blue Wash", "canonical": "#e7eefa", "tonalRamp": ["#0f2756", "#173c84", "#1e4fae", "#4a72c2", "#7d9bd6", "#b9c9ea", "#e7eefa", "#f5f8fd"] },
+      "blue-wash-2": { "role": "tertiary", "displayName": "Receded Blue", "canonical": "#b9c9ea", "tonalRamp": ["#0f2756", "#173c84", "#1e4fae", "#4a72c2", "#7d9bd6", "#b9c9ea", "#e7eefa", "#f5f8fd"] },
+      "quiet-wash": { "role": "neutral", "displayName": "Quiet Wash", "canonical": "#eceeec", "tonalRamp": ["#1f2427", "#343b3f", "#4b5459", "#69737a", "#9aa2a7", "#ced3d6", "#eceeec", "#f7f8f7"] },
+      "focus": { "role": "primary", "displayName": "Focus Green", "canonical": "#1d4a37", "tonalRamp": ["#10291f", "#1d4a37", "#255c45", "#2f6e53", "#3b7a5f", "#6f9a80", "#b9d2c3", "#eef5f0"] },
+      "select": { "role": "neutral", "displayName": "Selection Green", "canonical": "#d3e8db", "tonalRamp": ["#1d4a37", "#2f6e53", "#5c9478", "#8fbea3", "#b4d6c1", "#d3e8db", "#e8f3ec", "#f5faf7"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The history name in the header band; the brand name uses the same size at 700." },
+      "title": { "displayName": "Title", "purpose": "Block heads and the inspector panel head, each on a 2px printed-green rule." },
+      "label": { "displayName": "Label", "purpose": "Condensed printed heads: table columns, field labels, fact terms, citations." },
+      "body": { "displayName": "Body", "purpose": "Table cells and running text, tabular figures throughout." },
+      "body-sm": { "displayName": "Body small", "purpose": "Meta, legend, readout, rail buttons, policy names, tags, notes." },
+      "tick": { "displayName": "Tick", "purpose": "Chart axis ticks and sub-labels." },
+      "code": { "displayName": "Code", "purpose": "The exported YAML block and pasted keys." }
+    },
+    "shadows": [
+      { "name": "shadow-pop", "value": "0 6px 20px rgb(29 74 55 / 0.16), 0 1px 3px rgb(29 74 55 / 0.12)", "purpose": "The inspector drawer only, when it floats over the work under 1240px." },
+      { "name": "invalid-ring", "value": "0 0 0 1px #c0122c", "purpose": "A second red border on invalid rule inputs; not elevation." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The only easing; used for background and border colour changes." },
+      { "name": "duration-row", "value": "120ms", "purpose": "Table row hover tint." },
+      { "name": "duration-button", "value": "140ms", "purpose": "Button background and border on hover." },
+      { "name": "duration-rail", "value": "160ms", "purpose": "Rail button hover on the cloth." },
+      { "name": "reduced-motion", "value": "transition: none", "purpose": "All transitions removed under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "chart-narrow", "value": "640px", "purpose": "Chart gutter drops from 176px to 92px and threshold margin from 84px to 46px (set in Chart.tsx)." },
+      { "name": "drawer", "value": "860px", "purpose": "Rail folds into a band above the work; scorecard becomes score blocks; drawer goes full width." },
+      { "name": "inspector-dock", "value": "1240px", "purpose": "Inspector leaves the grid, docks below the work, and opens as a drawer." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Cover-green action; at most one per block (Export rules, Tune a copy).",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M12 15V3\"/></svg>Export rules</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 12px; border: 1px solid var(--rule-3, #6f9a80); border-radius: 2px; background: var(--form, #fff); color: var(--ink, #1f2427); font-family: 'Sofia Sans Variable', 'Sofia Sans', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 650; white-space: nowrap; cursor: pointer; transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:focus-visible { outline: 2px solid var(--focus, #1d4a37); outline-offset: 2px; } .ds-btn-primary { border-color: var(--cover, #1d4a37); background: var(--cover, #1d4a37); color: var(--cover-ink, #eef5f0); } .ds-btn-primary:hover { background: var(--cover-3, #2f6e53); border-color: var(--cover-3, #2f6e53); }"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "White ruled button for secondary actions.",
+      "html": "<button class=\"ds-btn-default\">Copy YAML</button>",
+      "css": ".ds-btn-default { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px; border: 1px solid var(--rule-3, #6f9a80); border-radius: 2px; background: var(--form, #fff); color: var(--ink, #1f2427); font-family: 'Sofia Sans Variable', 'Sofia Sans', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 650; cursor: pointer; transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-default:hover { background: var(--form-2, #f5f9f6); border-color: var(--print, #23573f); } .ds-btn-default:focus-visible { outline: 2px solid var(--focus, #1d4a37); outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Red-ink outline for destructive actions such as deleting a share.",
+      "html": "<button class=\"ds-btn-danger\">Delete link</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px; border: 1px solid var(--red, #c0122c); border-radius: 2px; background: var(--form, #fff); color: var(--red, #c0122c); font-family: 'Sofia Sans Variable', 'Sofia Sans', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 650; cursor: pointer; transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-danger:hover { background: var(--red-wash, #fbe8eb); } .ds-btn-danger:focus-visible { outline: 2px solid var(--focus, #1d4a37); outline-offset: 2px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "Labelled input on the form: condensed printed-green label above a ruled 38px field.",
+      "html": "<label class=\"ds-field\"><span>Policy name</span><input value=\"Workbook multiwindow\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; font-family: 'Sofia Sans Variable', 'Sofia Sans', system-ui, sans-serif; } .ds-field > span { font-family: 'Sofia Sans Condensed Variable', 'Sofia Sans Condensed', system-ui, sans-serif; font-size: 0.8125rem; font-weight: 650; color: var(--print, #23573f); } .ds-field input { height: 38px; padding: 0 8px; border: 1px solid var(--rule-2, #a9c8b4); border-radius: 2px; background: var(--form, #fff); color: var(--ink, #1f2427); font: inherit; font-size: 0.9375rem; } .ds-field input:hover { border-color: var(--rule-3, #6f9a80); } .ds-field input:focus-visible { outline: 2px solid var(--focus, #1d4a37); outline-offset: 2px; }"
+    },
+    {
+      "name": "Rail",
+      "kind": "nav",
+      "refersTo": "rail-button",
+      "description": "The scorebook cover: ruled sections on green cloth, policy list with the selected row raised.",
+      "html": "<nav class=\"ds-rail\"><section><h2>Policies</h2><ul><li><input type=\"checkbox\" checked /><button>One-hour burn</button></li><li class=\"is-on\"><input type=\"checkbox\" checked /><button>Workbook multiwindow</button></li></ul></section><section><button class=\"ds-rail-button\">Share a link</button></section></nav>",
+      "css": ".ds-rail { width: 248px; padding: 24px 16px 16px; background: var(--cover, #1d4a37); color: var(--cover-ink, #eef5f0); font-family: 'Sofia Sans Variable', 'Sofia Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 24px; } .ds-rail section { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--cover-line, #3b7a5f); } .ds-rail h2 { margin: 0; font-family: 'Sofia Sans Condensed Variable', 'Sofia Sans Condensed', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 650; } .ds-rail ul { list-style: none; margin: 0; padding: 0; } .ds-rail li { display: flex; align-items: center; gap: 8px; min-height: 38px; padding-left: 8px; border-radius: 2px; } .ds-rail li.is-on { background: var(--cover-3, #2f6e53); } .ds-rail li input { width: 16px; height: 16px; margin: 0; accent-color: var(--cover-ink, #eef5f0); } .ds-rail li button { flex: 1; min-height: 38px; border: 0; background: none; color: inherit; text-align: left; font: inherit; font-size: 0.8125rem; font-weight: 560; cursor: pointer; } .ds-rail li.is-on button { font-weight: 720; } .ds-rail-button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 6px 8px; border: 1px solid var(--cover-line, #3b7a5f); border-radius: 2px; background: transparent; color: var(--cover-ink, #eef5f0); font: inherit; font-size: 0.8125rem; font-weight: 560; text-align: left; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-rail-button:hover { background: var(--cover-2, #255c45); } .ds-rail :focus-visible { outline: 2px solid var(--cover-ink, #eef5f0); outline-offset: 2px; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Ruled label for facts about the history, such as Synthetic data.",
+      "html": "<span class=\"ds-tag\">Synthetic data</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border: 1px solid var(--rule-3, #6f9a80); border-radius: 2px; font-family: 'Sofia Sans Variable', 'Sofia Sans', system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; color: var(--print, #23573f); }"
+    },
+    {
+      "name": "Expectation Keys",
+      "kind": "chip",
+      "refersTo": "expectation-key",
+      "description": "Word plus key square: filled red page, open blue ticket, hatched graphite quiet. Never colour alone.",
+      "html": "<span class=\"ds-expect\"><i class=\"ds-key ds-key-page\"></i>Should page</span> <span class=\"ds-expect\"><i class=\"ds-key ds-key-ticket\"></i>Should open a ticket</span> <span class=\"ds-expect\"><i class=\"ds-key ds-key-quiet\"></i>Should stay quiet</span>",
+      "css": ".ds-expect { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; font-family: 'Sofia Sans Variable', 'Sofia Sans', system-ui, sans-serif; font-size: 0.8125rem; color: var(--ink-2, #4b5459); white-space: nowrap; } .ds-key { display: inline-block; width: 10px; height: 10px; box-sizing: border-box; } .ds-key-page { background: var(--red, #c0122c); } .ds-key-ticket { border: 2px solid var(--blue, #1e4fae); } .ds-key-quiet { background: repeating-linear-gradient(45deg, var(--ink-3, #69737a) 0 1.5px, transparent 1.5px 4px); border: 1px solid var(--ink-3, #69737a); }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented-option-on",
+      "description": "Ruled strip of options; the chosen one fills with selection green.",
+      "html": "<div class=\"ds-seg\"><label class=\"is-on\">Page</label><label>Ticket</label><label>Stay quiet</label></div>",
+      "css": ".ds-seg { display: inline-flex; padding: 3px; gap: 3px; border: 1px solid var(--rule-2, #a9c8b4); border-radius: 2px; font-family: 'Sofia Sans Variable', 'Sofia Sans', system-ui, sans-serif; } .ds-seg label { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; border-radius: 2px; font-size: 0.8125rem; font-weight: 600; color: var(--ink-2, #4b5459); cursor: pointer; } .ds-seg label:hover { color: var(--ink, #1f2427); } .ds-seg label.is-on { background: var(--select, #d3e8db); color: var(--ink, #1f2427); }"
+    },
+    {
+      "name": "Scorecard Table",
+      "kind": "custom",
+      "refersTo": "table-row",
+      "description": "The ruled scorecard: condensed printed heads on the tint, fixed numeric cells, selected row in selection green.",
+      "html": "<table class=\"ds-score\"><thead><tr><th class=\"n\">Rank</th><th>Policy</th><th class=\"n\">Caught</th><th class=\"n\">Noisy pages</th><th class=\"n\">Budget at page</th></tr></thead><tbody><tr><td class=\"n rank\">1</td><td class=\"name\">One-hour burn</td><td class=\"n\">3 of 3</td><td class=\"n\">0</td><td class=\"n\">3.6%</td></tr><tr class=\"is-on\"><td class=\"n rank\">2</td><td class=\"name\">Workbook multiwindow</td><td class=\"n\">3 of 3</td><td class=\"n\">0</td><td class=\"n\">3.6%</td></tr><tr><td class=\"n rank\">3</td><td class=\"name\">Error ratio over 1%</td><td class=\"n\">3 of 3</td><td class=\"n red\">3</td><td class=\"n\">23.9%</td></tr></tbody></table>",
+      "css": ".ds-score { width: 100%; border-collapse: collapse; font-family: 'Sofia Sans Variable', 'Sofia Sans', system-ui, sans-serif; font-size: 0.9375rem; font-variant-numeric: tabular-nums; color: var(--ink, #1f2427); } .ds-score th, .ds-score td { height: 42px; padding: 0 10px; border-bottom: 1px solid var(--rule, #d5e4da); text-align: left; } .ds-score thead th { height: 44px; vertical-align: bottom; padding-bottom: 5px; background: var(--form-2, #f5f9f6); border-bottom-color: var(--rule-2, #a9c8b4); font-family: 'Sofia Sans Condensed Variable', 'Sofia Sans Condensed', system-ui, sans-serif; font-size: 0.8125rem; font-weight: 650; line-height: 1.15; color: var(--print, #23573f); } .ds-score .n { text-align: right; white-space: nowrap; } .ds-score td.n + td.n, .ds-score td.name + td.n { border-left: 1px solid var(--rule, #d5e4da); } .ds-score .rank { font-family: 'Sofia Sans Condensed Variable', 'Sofia Sans Condensed', system-ui, sans-serif; font-weight: 700; color: var(--print, #23573f); } .ds-score .name { font-weight: 650; } .ds-score .red { color: var(--red, #c0122c); } .ds-score tbody tr { cursor: pointer; transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-score tbody tr:hover { background: var(--form-2, #f5f9f6); } .ds-score tbody tr.is-on { background: var(--select, #d3e8db); } .ds-score tr.is-on .name { font-weight: 760; }"
+    },
+    {
+      "name": "Worm with Wickets",
+      "kind": "custom",
+      "refersTo": "worm",
+      "description": "Budget spent against the end-of-tape line; the selected policy's pages fall as red wickets, others recede.",
+      "html": "<svg class=\"ds-worm\" width=\"320\" height=\"140\" viewBox=\"0 0 320 140\" role=\"img\" aria-label=\"Budget spent with pages marked\"><line class=\"grid\" x1=\"0\" y1=\"70\" x2=\"320\" y2=\"70\"/><line class=\"base\" x1=\"0\" y1=\"130\" x2=\"320\" y2=\"130\"/><rect class=\"band\" x=\"90\" y=\"20\" width=\"14\" height=\"110\"/><line class=\"tape\" x1=\"0\" y1=\"20\" x2=\"320\" y2=\"20\"/><path class=\"worm\" d=\"M0 128 L90 124 L96 92 L200 86 L208 50 L270 46 L276 28 L320 26\"/><line class=\"drop\" x1=\"96\" y1=\"92\" x2=\"96\" y2=\"130\"/><circle class=\"wicket\" cx=\"96\" cy=\"92\" r=\"4.5\"/><circle class=\"other\" cx=\"208\" cy=\"52\" r=\"4\"/><circle class=\"ticket\" cx=\"150\" cy=\"89\" r=\"4\"/><text class=\"tape-label\" x=\"4\" y=\"34\">End of the 30-day budget</text></svg>",
+      "css": ".ds-worm { display: block; overflow: visible; background: var(--form, #fff); font-family: 'Sofia Sans Condensed Variable', 'Sofia Sans Condensed', system-ui, sans-serif; } .ds-worm .grid { stroke: var(--rule, #d5e4da); } .ds-worm .base { stroke: var(--rule-3, #6f9a80); } .ds-worm .band { fill: var(--red-wash, #fbe8eb); } .ds-worm .tape { stroke: var(--print, #23573f); stroke-width: 2; } .ds-worm .worm { fill: none; stroke: var(--ink, #1f2427); stroke-width: 2; stroke-linejoin: round; } .ds-worm .drop { stroke: var(--red, #c0122c); stroke-dasharray: 1 2; } .ds-worm .wicket { fill: var(--red, #c0122c); stroke: var(--form, #fff); stroke-width: 1.5; } .ds-worm .other { fill: var(--red-wash-2, #f4c9d0); stroke: var(--form, #fff); } .ds-worm .ticket { fill: var(--form, #fff); stroke: var(--blue, #1e4fae); stroke-width: 2; } .ds-worm .tape-label { font-size: 12px; font-weight: 650; fill: var(--print, #23573f); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Scorer's Form",
+    "overview": "Pagewise is a cricket scorebook turned to alert policies. The ground is a white scoring form ruled in pale printed green. The scorebook's green cloth cover wraps the left rail and the header band above the work, so the form always sits inside its binding. Figures are written in graphite, and two scorer's inks carry meaning: red for pages and misses, blue for tickets. Every policy bats through the same recorded history, and the page reads like a filled-in innings: a worm of budget spent, a ball-by-ball lane per policy, and a ruled scorecard.\n\nThe density is that of a working form, not a dashboard of tiles. Structure comes from rules and ruled rows, never from floating cards. Corners are nearly square (2px). Numbers sit in fixed cells with tabular figures so a column never shifts when a value changes. The one confirmed visual rejection is the category's dark wall of line charts with red and green threshold bands: Pagewise stays on light paper, and green is the colour of the printing, never a verdict.\n\nThe signature is the worm with wickets. Each policy's pages fall on the budget curve as wicket marks; the selected policy is drawn in full ink while the others recede to washes, in the chart, in the lanes and in the scorecard's selected row.",
+    "keyCharacteristics": [
+      "White form, pale green rules, green cloth cover on the rail and header band.",
+      "Graphite figures; red ink means page or miss, blue ink means ticket.",
+      "Sofia Sans for prose and figures, Sofia Sans Condensed for every printed head.",
+      "Rules and ruled rows instead of cards; 2px corners throughout.",
+      "Tabular figures everywhere, right-aligned in fixed-width columns.",
+      "The selected policy in full ink, the rest receding."
+    ],
+    "rules": [
+      { "name": "The Two Inks Rule", "body": "Red means a page or a miss; blue means a ticket. Neither is used for decoration, branding or emphasis. Errors and destructive actions borrow red because they are misses of their own kind.", "section": "colors" },
+      { "name": "The Printing Is Green Rule", "body": "Green on the form is printing, not a verdict. Good outcomes are written in printed green type, never in a traffic-light success green, and there is no green fill for \"passing\".", "section": "colors" },
+      { "name": "The Cloth Binds The Form Rule", "body": "Cover green owns the rail, the header band, and the single primary action in a block. The work area itself stays white.", "section": "colors" },
+      { "name": "The Condensed Heads Rule", "body": "Every printed head on the form (column heads, lane labels, axis titles, field labels, panel and block titles) is set in Sofia Sans Condensed. Prose and figures are never condensed.", "section": "typography" },
+      { "name": "The Fixed Cell Rule", "body": "Every figure uses tabular numerals, numeric columns are right-aligned with fixed widths (64px, 54px under 1240px), and columns never shift as values change.", "section": "typography" },
+      { "name": "The No Caps Rule", "body": "Heads are sentence case with no added tracking. The form's hierarchy comes from width, weight and the green rule, not from uppercase labels.", "section": "typography" },
+      { "name": "The Shared Axis Rule", "body": "Anything drawn against time uses the chart's gutter and x scale. Durations are drawn true to time on that one axis.", "section": "layout" },
+      { "name": "The Flat Form Rule", "body": "Nothing on the sheet casts a shadow. A surface gets the drawer lift only when it actually floats over other content.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do separate content with rules (rule, rule-2, rule-3) and put a 2px printed-green rule under every block and panel title.",
+      "Do keep the green cloth to the rail, the header band and one primary action per block.",
+      "Do set every printed head in Sofia Sans Condensed and every figure in tabular numerals, right-aligned in fixed-width columns.",
+      "Do draw the selected policy in full ink and let the others recede to their washes.",
+      "Do pair every state (page, ticket, quiet, missed, noisy) with a word or a mark, never colour alone.",
+      "Do keep corners at 2px on every control.",
+      "Do place anything time-based on the chart's shared gutter and axis."
+    ],
+    "donts": [
+      "Don't wrap content in cards with shadows or rounded corners; the only shadow is the floating drawer.",
+      "Don't use red or blue for anything except pages, misses, tickets, errors and destructive actions.",
+      "Don't use a success green or a red and green threshold palette; green is the printing.",
+      "Don't move to a dark chart wall; the form stays white.",
+      "Don't set heads in uppercase or add letter spacing to labels.",
+      "Don't let a numeric column change width as values update."
+    ]
+  }
+}

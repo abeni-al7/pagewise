@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
-import { Download, FileUp, Link2, Maximize2, Sparkles } from 'lucide-react'
+import { Download, FileUp, Link2, Maximize2, ScrollText } from 'lucide-react'
 import {
   backtest,
   BUILT_IN,
@@ -313,7 +313,7 @@ export function App() {
             <Link2 size={16} aria-hidden="true" /> Share a link
           </button>
           <button type="button" className="rail-button" onClick={() => setPanel({ kind: 'explain' })}>
-            <Sparkles size={16} aria-hidden="true" /> Explain with Gemini
+            <ScrollText size={16} aria-hidden="true" /> Explain with Gemini
           </button>
         </div>
         </details>

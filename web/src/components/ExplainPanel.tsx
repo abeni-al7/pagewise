@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Sparkles, Square } from 'lucide-react'
+import { ScrollText, Square } from 'lucide-react'
 import type { Backtest } from '@pagewise/core'
 import { buildPrompt } from '../lib/explain.ts'
 import { generate, GeminiError, loadKey, saveKey } from '../lib/gemini.ts'
@@ -63,7 +63,7 @@ export function ExplainPanel({ result, onPolicy, onIncident, onClose }: Props) {
             </button>
           ) : (
             <button type="submit" className="button primary" disabled={!key.trim()}>
-              <Sparkles size={16} aria-hidden="true" /> Explain
+              <ScrollText size={16} aria-hidden="true" /> Explain
             </button>
           )}
         </div>
