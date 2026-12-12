@@ -1,0 +1,70 @@
+/* Pagewise: a scorer's form for alert policies. White scoring-form ground
+   ruled in printed green, scorebook-cover green for the rail, graphite
+   figures, scorer's red ink for pages and misses, blue for tickets. */
+
+:root {
+  /* Ground and rules */
+  --form: #ffffff;
+  --form-2: #f5f9f6; /* the printed tint behind ruled heads */
+  --rule: #d5e4da;
+  --rule-2: #a9c8b4;
+  --rule-3: #6f9a80;
+
+  /* Cover cloth */
+  --cover: #1d4a37;
+  --cover-2: #255c45;
+  --cover-3: #2f6e53;
+  --cover-ink: #eef5f0;
+  --cover-ink-2: #b9d2c3;
+  --cover-line: #3b7a5f;
+
+  /* Printed green type on the form */
+  --print: #23573f;
+
+  /* Graphite */
+  --ink: #1f2427;
+  --ink-2: #4b5459;
+  --ink-3: #69737a;
+
+  /* Scorer's inks */
+  --red: #c0122c;
+  --red-wash: #fbe8eb;
+  --red-wash-2: #f4c9d0;
+  --blue: #1e4fae;
+  --blue-wash: #e7eefa;
+  --blue-wash-2: #b9c9ea;
+  --quiet-wash: #eceeec;
+
+  --red-on-cover: #ff8f86; /* the bail in the logo, on cover green */
+
+  /* Selection and focus */
+  --focus: #1d4a37;
+  --select: #d3e8db;
+
+  /* Type */
+  --sans: 'Sofia Sans Variable', 'Sofia Sans', system-ui, sans-serif;
+  --cond: 'Sofia Sans Condensed Variable', 'Sofia Sans Condensed', 'Sofia Sans Variable', system-ui, sans-serif;
+
+  --text--2: 0.75rem; /* 12px: axis ticks */
+  --text--1: 0.8125rem; /* 13px: secondary */
+  --text-0: 0.9375rem; /* 15px: body and table */
+  --text-1: 1.125rem; /* 18px: panel titles */
+  --text-2: 1.5rem; /* 24px: history name */
+
+  /* Space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  --radius: 2px;
+  --gutter: 176px; /* label column shared by the chart and the lanes */
+  --rail: 248px;
+  --inspector: 328px;
+
+  --shadow-pop: 0 6px 20px rgb(29 74 55 / 0.16), 0 1px 3px rgb(29 74 55 / 0.12);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
