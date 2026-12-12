@@ -256,11 +256,6 @@ export function Chart({ result, width, view, policy, runs, selectedId, numbers, 
             </text>
           </g>
         ))}
-        {worm.lo < 1 && worm.hi >= 1 && (
-          <text x={G + 6} y={worm.y(1) + 15} className="tape-label">
-            End of the {result.periodDays}-day budget
-          </text>
-        )}
         {worm.hi > 1 && <rect x={G} y={TOP_WORM} width={W} height={Math.max(0, worm.y(1) - TOP_WORM)} className="overflow" />}
 
         <path d={worm.path} className="worm" clipPath="url(#plot-clip)" />
@@ -338,6 +333,12 @@ export function Chart({ result, width, view, policy, runs, selectedId, numbers, 
           }
           return lines
         })()}
+        {/* Drawn over the rules, with a halo, so nothing strikes through it */}
+        {worm.lo < 1 && worm.hi >= 1 && (
+          <text x={G + 6} y={worm.y(1) + 15} className="tape-label">
+            End of the {result.periodDays}-day budget
+          </text>
+        )}
         {/* Time axis */}
         {tickList.map((t) => (
           <g key={t.i}>

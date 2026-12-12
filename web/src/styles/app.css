@@ -507,6 +507,10 @@ h1 {
   font-size: 12px;
   font-weight: 650;
   fill: var(--print);
+  stroke: var(--form);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
 }
 
 .chart-svg .overflow {
@@ -662,7 +666,7 @@ h1 {
   }
 
   .scorecard col.c-num {
-    width: 60px;
+    width: 54px;
   }
 
   .scorecard td.num {
@@ -837,7 +841,11 @@ table {
 }
 
 .scorecard col.c-num {
-  width: 72px;
+  width: 64px;
+}
+
+.scorecard col.c-name {
+  min-width: 200px;
 }
 
 .scorecard td.num,
@@ -930,14 +938,16 @@ table {
 
 .name {
   white-space: nowrap;
-  overflow: hidden;
+}
+
+/* Policy names wrap rather than lose the words that tell two copies apart. */
+.scorecard .name {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .scorecard .name button {
-  display: block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-align: left;
 }
 
 .name button {

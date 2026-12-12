@@ -68,11 +68,17 @@ await d.screenshot({ path: `${out}/desktop-upload-error.png` })
 
 const t = await page(1024, 800)
 await t.screenshot({ path: `${out}/tablet.png`, fullPage: true })
+await t.locator('.incidents').getByRole('button', { name: 'Checkout outage' }).click()
+await t.waitForTimeout(500)
+await t.screenshot({ path: `${out}/tablet-incident.png` })
 
 const m = await page(390, 844)
 await m.screenshot({ path: `${out}/mobile.png` })
 await m.screenshot({ path: `${out}/mobile-full.png`, fullPage: true })
 const overflow = await m.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+await m.locator('.score-blocks').last().getByRole('button', { name: /Checkout outage/ }).click()
+await m.waitForTimeout(500)
+await m.screenshot({ path: `${out}/mobile-incident.png` })
 
 await browser.close()
 console.log(JSON.stringify({ errors, mobileOverflow: overflow }))

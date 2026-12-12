@@ -69,7 +69,7 @@ export function Scorecard({ scores, selected, onSelect }: Props) {
         <caption className="visually-hidden">Scorecard: how each policy handled the marked incidents</caption>
         <colgroup>
           <col className="c-rank" />
-          <col />
+          <col className="c-name" />
           {COLUMNS.map((c) => (
             <col key={c.key} className="c-num" />
           ))}
@@ -90,7 +90,7 @@ export function Scorecard({ scores, selected, onSelect }: Props) {
             return (
               <tr key={s.policy.id} className={on ? 'is-on' : undefined} onClick={() => onSelect(s.policy.id)}>
                 <td className="num rank">{rank.get(s.policy.id)}</td>
-                <th scope="row" className="name" title={s.policy.name}>
+                <th scope="row" className="name">
                   <button type="button" aria-pressed={on} onClick={() => onSelect(s.policy.id)}>
                     {s.policy.name}
                   </button>
